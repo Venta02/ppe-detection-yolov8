@@ -1,4 +1,4 @@
-# PPE Detection — Workplace Safety Compliance with YOLOv8
+# PPE Detection - Workplace Safety Compliance with YOLOv8
 
 > Real-time Personal Protective Equipment (PPE) detection system for construction sites and industrial workplaces. Built to support Workplace Safety and Health (WSH) compliance monitoring.
 
