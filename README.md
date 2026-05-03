@@ -12,40 +12,21 @@
 
 ## Demo
 
-<!-- OPTION 1: GIF (auto-play, recommended) -->
 <p align="center">
   <img src="docs/demo.gif" alt="PPE Detection Demo" width="800"/>
 </p>
 
-<!-- OPTION 2: Native video (uncomment after uploading via GitHub Issues) -->
-<!--
-https://github.com/<venta02>/ppe-detection-yolov8/assets/<asset-id>/demo.mp4
--->
-
->  **Try the live demo:** [Hugging Face Spaces](https://huggingface.co/spaces/) *(link available after deployment)*
-
-### Sample Detection Results
-
-<p align="center">
-  <img src="docs/sample_detection_1.jpg" alt="Detection Sample 1" width="45%"/>
-  &nbsp;
-  <img src="docs/sample_detection_2.jpg" alt="Detection Sample 2" width="45%"/>
-</p>
-
-<p align="center">
-  <em>Left: Night-time construction site with hardhat and safety vest detection (confidence 0.78)</em><br/>
-  <em>Right: Multi-person scene with PPE compliance verification</em>
-</p>
+> **Try the live demo:** [Hugging Face Spaces](https://huggingface.co/spaces/) *(link available after deployment)*
 
 ---
 
-##  Problem Statement
+## Problem Statement
 
 In construction and manufacturing industries, failure to comply with PPE requirements is a leading cause of workplace accidents. Manual inspection is slow, inconsistent, and impossible to scale. This project delivers an **automated real-time PPE compliance monitoring system** deployable on CCTV feeds, drones, or edge devices to flag violations as they happen.
 
 **Designed for edge deployment**: trained on consumer-grade hardware (RTX 3050 6GB) with optimizations for memory-constrained environments. The same model can run on Jetson Nano, Raspberry Pi 4 with Coral, or smartphones.
 
-##  What It Detects
+## What It Detects
 
 10 classes covering full workplace safety scenarios:
 
@@ -60,31 +41,19 @@ In construction and manufacturing industries, failure to comply with PPE require
 
 | Model | mAP@0.5 | mAP@0.5:0.95 | Precision | Recall | Inference (GPU) | Size |
 |---|---|---|---|---|---|---|
-| **YOLOv8n** | **_TBD_** | **_TBD_** | **_TBD_** | **_TBD_** | **~10 ms** | **6 MB** |
+| **YOLOv8n** | **0.733** | **0.419** | **0.904** | **0.665** | **~10 ms** | **6 MB** |
 
-> Update these metrics after training. See `runs/train/ppe_yolov8n_main/results.png`.
+> Metrics evaluated on validation set (114 images) at IoU threshold 0.5. Optimal confidence threshold: **0.512** (peak F1 = 0.74).
 
-### Per-Class Performance
+### Training Progress
 
-<details>
-<summary>Click to expand per-class metrics</summary>
+<p align="center">
+  <img src="docs/training_curves.png" alt="Training Curves" width="800"/>
+</p>
 
-| Class | Precision | Recall | mAP@0.5 |
-|---|---|---|---|
-| Hardhat | _TBD_ | _TBD_ | _TBD_ |
-| NO-Hardhat | _TBD_ | _TBD_ | _TBD_ |
-| Safety Vest | _TBD_ | _TBD_ | _TBD_ |
-| NO-Safety Vest | _TBD_ | _TBD_ | _TBD_ |
-| Mask | _TBD_ | _TBD_ | _TBD_ |
-| NO-Mask | _TBD_ | _TBD_ | _TBD_ |
-| Person | _TBD_ | _TBD_ | _TBD_ |
-| Safety Cone | _TBD_ | _TBD_ | _TBD_ |
-| Machinery | _TBD_ | _TBD_ | _TBD_ |
-| Vehicle | _TBD_ | _TBD_ | _TBD_ |
-
-> Copy from `src/evaluate.py` output or evaluation cell in notebook.
-
-</details>
+<p align="center">
+  <em>Training & validation loss curves and metrics over 80 epochs. Loss converges smoothly without overfitting.</em>
+</p>
 
 ### Training Configuration
 
@@ -95,7 +64,7 @@ In construction and manufacturing industries, failure to comply with PPE require
 | **Image size** | 480×480 |
 | **Batch size** | 4 |
 | **Epochs** | 80 |
-| **Training time** | ~2 hours |
+| **Training time** | ~4.3 hours |
 
 > **Why these settings?** Optimized for memory-constrained training. With RTX 3050 6GB and 8GB system RAM, default YOLOv8 settings (640×640, batch=16) cause OOM. This config trades minor accuracy for stable training on consumer hardware.
 
@@ -124,7 +93,7 @@ Input (Image/Video/Webcam)
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/<your-username>/ppe-detection-yolov8.git
+git clone https://github.com/Venta02/ppe-detection-yolov8.git
 cd ppe-detection-yolov8
 
 # 2. Run container (adjust path as needed)
@@ -161,14 +130,14 @@ ppe-detection-yolov8/
 ├── docs/
 │   ├── SETUP_LOCAL.md                          # Hardware setup guide
 │   ├── demo.gif                                # Demo animation
-│   └── sample_detection_*.jpg                  # Detection samples
+│   └── training_curves.png                     # Training metrics visualization
 ├── scripts/
 │   ├── download_dataset.sh
-│   └── deploy_huggingface.md
+│   └── run_container.sh
 ├── configs/                                    # Auto-generated configs
 ├── data/                                       # Dataset (gitignored)
 ├── runs/                                       # Training outputs (gitignored)
-├── test_videos/                                # Sample test videos
+├── test_videos/                                # Sample test videos (gitignored)
 ├── requirements.txt
 ├── Dockerfile
 └── README.md
@@ -226,10 +195,10 @@ MIT License — see [LICENSE](LICENSE) for details.
 
 ## Author
 
-**[Embun Ventani]**
+**Embun Ventani**
 
 - GitHub: [@Venta02](https://github.com/Venta02)
-- LinkedIn: [embun ventani](https://linkedin.com/in/embun-ventani)
+- LinkedIn: [embun ventani](https://linkedin.com/in/embun-ventani-34ba50206)
 - Email: embunventa02@gmail.com
 
 ---
